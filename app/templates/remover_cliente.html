@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load django_bootstrap5 %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remover Cliente</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+
+<body>
+    <h2>Cliente: {{cliente.nome}}</h2>
+    <li>E-mail: {{cliente.email}}</li>
+    <li>Data de nascimento: {{cliente.data_nascimento}}</li>
+    <li>Profissão: {{cliente.profissao}}</li>
+
+    <br>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="submit" class="btn btn-danger" value="Remover">
+        <button type="button" class="btn btn-success" onclick="history.go(-1)">Voltar</button>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load django_bootstrap5 %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+
+<body>
+    <form method="post">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+
+        <input type="submit" class="btn btn-success" value="Cadastrar"></input>
+
+        <button type="button" class="btn btn-primary" onclick="history.go(-1)"> Voltar </button>
+
+    </form>
+
+</body>
+
+</html>

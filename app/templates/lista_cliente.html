@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load django_bootstrap5 %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem de Cliente</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+
+</head>
+
+<body>
+    <h2>Cliente: {{cli.nome}}</h2>
+    <li>E-mail: {{cli.email}}</li>
+    <li>Data de nascimento: {{cli.data_nascimento}}</li>
+    <li>Profissão: {{cli.profissao}}</li>
+
+    <br>
+
+    <button type="button" class="btn btn-primary" onclick="history.go(-1)">Voltar</button>
+
+</body>
+
+</html>

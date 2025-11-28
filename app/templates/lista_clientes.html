@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{% load django_bootstrap5 %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem de Cliente</title>
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+
+</head>
+
+<body>
+    <h1>Listagem de Clientes</h1>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Nome do cliente</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                {% for cliente in object_list %}
+                <td>
+                    {{cliente.nome}}
+                </td>
+                <td>
+                    <a href="{% url 'listar_cliente' pk=cliente.id %}" class="btn btn-primary">Exibir dados</a>
+                    <a href="{% url 'editar_cliente' pk=cliente.id %}" class="btn btn-success">Editar</a>
+                    <a href="{% url 'remover_cliente' pk=cliente.id %}" class="btn btn-danger">Remover</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'form_cliente' %}" class="btn btn-primary">Cadastrar um novo cliente</a>
+
+</body>
+
+</html>
